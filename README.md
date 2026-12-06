@@ -96,6 +96,6 @@ For processor exports, the separate workspace has [Stripe payout CSV](https://le
 
 The web release limits files to 3 MB, PDFs to 100 pages and one explicitly selected source account. Scans/OCR and unknown layouts are not promised. Insufficient independent anchors remain unverified; a valid file shape alone is not reconciliation evidence.
 
-**Complete paid-file export and self-service card checkout are not enabled.** The unlock flow currently collects email interest, not a purchase. See [current pricing and availability](https://ledger.aplune.com/pricing?utm_source=github&utm_medium=readme&utm_campaign=ofx_qbo_doctor) before choosing a workflow. Neither these checks nor the offline CLI certify native QuickBooks/Xero imports, universal bank coverage or a payment conversion. The CLI itself does not process Excel or PDFs.
+**The separate StatementProof workspace has opened dedicated Stripe checkout for its $19, 30-day Pro Export Pass (no automatic renewal).** The Firm monthly plan is not available for self-service purchase. A live purchase, pass activation and full-file download have not been independently verified by this project. See [current pricing and availability](https://ledger.aplune.com/pricing?utm_source=github&utm_medium=readme&utm_campaign=ofx_qbo_doctor) before choosing a workflow. Neither these checks nor the offline CLI certify native QuickBooks/Xero imports, universal bank coverage or a payment conversion. The CLI itself does not process Excel or PDFs.
 
 License: [MIT](LICENSE). The online workspace has its own availability and terms.
