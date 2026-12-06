@@ -1,0 +1,9 @@
+local/
+*.qbo
+*.ofx
+*.qfx
+*.csv
+!examples/*.qbo
+!examples/*.csv
+node_modules/
+.DS_Store

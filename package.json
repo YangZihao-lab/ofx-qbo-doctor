@@ -1,0 +1,29 @@
+{
+  "name": "ofx-qbo-doctor",
+  "version": "0.1.0",
+  "description": "Offline, zero-dependency QBO/OFX and bank CSV diagnostics",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=24"
+  },
+  "bin": {
+    "ofx-qbo-doctor": "bin/doctor.mjs"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "examples/",
+    "docs/",
+    "README.md",
+    "LICENSE"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/YangZihao-lab/ofx-qbo-doctor.git"
+  }
+}
