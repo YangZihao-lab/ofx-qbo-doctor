@@ -7,11 +7,11 @@ function say(message,error=false){status.textContent=message;status.dataset.erro
 function controls(busy=false){check.disabled=busy||!selected;demo.disabled=busy;clear.disabled=!selected&&!busy&&result.hidden;document.querySelector('#checker').setAttribute('aria-busy',String(busy));}
 function reset(message){runId++;stop();selected=null;file.value='';hide();say(message);controls();}
 function fail(message,id){if(id!==runId)return;stop();hide();say(message,true);controls();}
-function display(report,id){
+function display(report,id,isExample=false){
  if(id!==runId)return;stop();hide();
  heading.textContent=report.passed?'No blocking local findings':'Local findings need review';
  const c=report.counts,s=report.summary;
- summary.textContent=(Number.isInteger(s.statements)?s.statements+' statement(s) · ':'')+(Number.isInteger(s.transactions)?s.transactions+' transaction(s) · ':'')+c.error+' blocking · '+c.warning+' warning(s) · '+c.info+' note(s)';
+ summary.textContent=(isExample?'Fictional example · ':'')+(Number.isInteger(s.statements)?s.statements+' statement(s) · ':'')+(Number.isInteger(s.transactions)?s.transactions+' transaction(s) · ':'')+c.error+' blocking · '+c.warning+' warning(s) · '+c.info+' note(s)';
  for(const f of report.findings){
   const item=document.createElement('li');item.className='finding';item.dataset.severity=f.severity;
   const label=document.createElement('div');label.className='finding-label';
@@ -22,7 +22,7 @@ function display(report,id){
   findings.append(item);
  }
  if(report.truncated){const text=document.createElement('p');text.textContent='Only the first 200 findings are shown; the counts include the remaining findings.';findings.append(text);}
- result.hidden=false;say('Local check completed. File contents were not uploaded.');controls();heading.focus({preventScroll:true});heading.scrollIntoView({block:'nearest'});
+ result.hidden=false;say(isExample?'Fictional example completed. Do not import demo identifiers into live books.':'Local check completed. File contents were not uploaded.');controls();heading.focus({preventScroll:true});heading.scrollIntoView({block:'nearest'});
 }
 async function run(useExample=false){
  const id=++runId;stop();hide();say(useExample?'Checking the clearly fictional example locally…':'Reading the selected file on this device…');controls(true);
@@ -32,7 +32,7 @@ async function run(useExample=false){
   if(id!==runId)return;
   say(useExample?'Checking a fictional parser example. Do not import it into live books.':'Checking file structure locally…');
   worker=new Worker(new URL('./checker-worker.js',import.meta.url),{type:'module'});
-  worker.onmessage=event=>{if(event.data.id!==runId)return;if(!event.data.ok)return fail(event.data.error,id);display(event.data.result,id);};
+  worker.onmessage=event=>{if(event.data.id!==runId)return;if(!event.data.ok)return fail(event.data.error,id);display(event.data.result,id,useExample);};
   worker.onerror=()=>fail('The local checker could not start. Keep your file and try the offline CLI instead.',id);
   timer=setTimeout(()=>fail('Local checking timed out. Keep your original and try a smaller file or the offline CLI.',id),10000);
   worker.postMessage({id,text});

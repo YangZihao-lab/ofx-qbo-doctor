@@ -4,6 +4,14 @@ Offline, zero-dependency checks for QBO/OFX files and bank CSV columns.
 
 Investigating QuickBooks **OL-222** or **“unable to verify financial institution”**? Start with the file's structure and explicit column conventions. This tool reads a local file and reports findings; it does not upload files, rewrite transactions, connect to a bank, or claim that QuickBooks will accept an import.
 
+## Browser checker and guides
+
+Open the [local QBO/OFX checker](https://yangzihao-lab.github.io/ofx-qbo-doctor/) without installing Node. The file is read on your device; no bank-file upload, account, analytics or browser storage is used. It runs the same MIT diagnostic core as the CLI, with the same limited scope and an 8 MiB / UTF-8 input limit. The browser version checks QBO/OFX, not CSV.
+
+- [OL-222 troubleshooting](https://yangzihao-lab.github.io/ofx-qbo-doctor/ol-222/)
+- [Institution verification and INTU.BID guidance](https://yangzihao-lab.github.io/ofx-qbo-doctor/financial-institution-intu-bid/)
+- [Local file handling and privacy](https://yangzihao-lab.github.io/ofx-qbo-doctor/privacy/)
+
 ## Run
 
 Requires **Node.js 24 or later**. No installation, account, API key, or package download is needed.
@@ -71,6 +79,8 @@ OL-222 and institution verification have several possible causes. **Do not copy 
 ## Contribute
 
 Use fictional fixtures in issues and pull requests. Do not attach bank statements, account numbers, private directories or support logs. Add a minimal synthetic case and run node --test. This standalone MIT tool has no imports from StatementProof's commercial engine.
+
+To rebuild the static documentation, run `node scripts/build-pages.mjs` and `node --test`. The builder creates the four HTML pages, sitemap, and exact browser copies of the MIT diagnostic core and fictional example. Edit the page content in `scripts/build-pages.mjs`; browser UI/worker styles and code live in `docs/assets/`. The source Markdown guides remain available. GitHub Pages publishes `main` → `/docs` with `.nojekyll`; it requires no package install or third-party build action.
 
 QuickBooks is an Intuit trademark; Xero is a trademark of its respective owner. This independent tool is not affiliated with, certified by or endorsed by either provider.
 
