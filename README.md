@@ -1,7 +1,5 @@
 # OFX QBO Doctor
 
-> **Online promotion paused — 2026-12-06.** Online workspace recommendations and financial-capability approval are paused while financial-data safety fixes undergo independent verification. Earlier availability descriptions must not be treated as release acceptance. This offline diagnostic does not establish the safety of an online service.
-
 Offline, zero-dependency checks for QBO/OFX files and bank CSV columns.
 
 Investigating QuickBooks **OL-222** or **“unable to verify financial institution”**? Start with the file's structure and explicit column conventions. This tool reads a local file and reports findings; it does not upload files, rewrite transactions, connect to a bank, or claim that QuickBooks will accept an import.
@@ -76,10 +74,16 @@ Use fictional fixtures in issues and pull requests. Do not attach bank statement
 
 QuickBooks is an Intuit trademark; Xero is a trademark of its respective owner. This independent tool is not affiliated with, certified by or endorsed by either provider.
 
-## Online recommendation paused
+## Optional free online diagnostics
 
-Links and capability promotion for the online workspace have been withdrawn pending corrected-release evidence and independent financial-safety acceptance. No online export, purchasing or production-bank compatibility approval is granted by this repository.
+For supported CSV, the first Excel worksheet, or text-layer PDF statements, **[StatementProof](https://ledger.aplune.com/?utm_source=github&utm_medium=readme&utm_campaign=ofx_qbo_doctor)** offers free local diagnostic reports, supported QBO syntax repair, and CSV samples of up to 15 verified rows:
 
-The source and limited offline diagnostic documentation remain available. Local example/test results do not clear the separate online product for financial use.
+- [CSV / Excel diagnostics](https://ledger.aplune.com/csv-to-qbo?utm_source=github&utm_medium=readme&utm_campaign=ofx_qbo_doctor)
+- [Text-layer PDF diagnostics](https://ledger.aplune.com/pdf-to-qbo?utm_source=github&utm_medium=readme&utm_campaign=ofx_qbo_doctor)
+- [QBO diagnostics and supported repair](https://ledger.aplune.com/qbo-validator?utm_source=github&utm_medium=readme&utm_campaign=ofx_qbo_doctor)
 
-License: [MIT](LICENSE).
+The web release limits files to 3 MB, PDFs to 100 pages and one explicitly selected source account. Scans/OCR and unknown layouts are not promised. Insufficient independent anchors remain unverified; a valid file shape alone is not reconciliation evidence.
+
+**Complete paid-file export and self-service card checkout are not enabled.** The unlock flow currently collects email interest, not a purchase. See [current pricing and availability](https://ledger.aplune.com/pricing?utm_source=github&utm_medium=readme&utm_campaign=ofx_qbo_doctor) before choosing a workflow. Neither these checks nor the offline CLI certify native QuickBooks/Xero imports, universal bank coverage or a payment conversion. The CLI itself does not process Excel or PDFs.
+
+License: [MIT](LICENSE). The online workspace has its own availability and terms.
