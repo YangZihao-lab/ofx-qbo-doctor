@@ -126,3 +126,8 @@ test('multi-account diagnostic positions follow source order',()=>{
  const r=diagnoseOfx(qbo.replace('</BANKMSGSRSV1>',invalid+'</BANKMSGSRSV1>'));
  assert.equal(r.findings.find(f=>f.code==='AMOUNT_FORMAT').statement,2);
 });
+
+test('numeric references cannot hide illegal XML controls',()=>{
+ for(const entity of ['&#0;','&#1;','&#11;','&#31;','&#x1f;','&#65534;','&#65535;'])assert(has(diagnoseOfx(qbo.replace('Fictional deposit',entity)),'STRUCTURE'));
+ assert.equal(diagnoseOfx(qbo.replace('Fictional deposit','Example &#9; text')).counts.error,0);
+});

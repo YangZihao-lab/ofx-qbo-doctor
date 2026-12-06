@@ -33,7 +33,7 @@ function decodeEntities(text) {
     const names={amp:'&',lt:'<',gt:'>',apos:"'",quot:'"'};
     if(!entity.startsWith('#'))return names[entity.toLowerCase()];
     const n=entity[1].toLowerCase()==='x'?parseInt(entity.slice(2),16):Number(entity.slice(1));
-    if(!n||n>0x10ffff||(n>=0xd800&&n<=0xdfff))throw new Error('Unsupported character entity.');
+    if(!n||n>0x10ffff||(n>=0xd800&&n<=0xdfff)||(n<0x20&&![9,10,13].includes(n))||n===0xfffe||n===0xffff)throw new Error('Unsupported character entity.');
     return String.fromCodePoint(n);
   });
 }

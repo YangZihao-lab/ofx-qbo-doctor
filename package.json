@@ -1,6 +1,6 @@
 {
   "name": "ofx-qbo-doctor",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Offline, zero-dependency QBO/OFX and bank CSV diagnostics",
   "type": "module",
   "private": true,
@@ -12,7 +12,8 @@
     "ofx-qbo-doctor": "bin/doctor.mjs"
   },
   "scripts": {
-    "test": "node --test"
+    "test": "node --test",
+    "build:pages": "node scripts/build-pages.mjs"
   },
   "files": [
     "bin/",
